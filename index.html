@@ -63,6 +63,30 @@ section.block{padding:86px 0}.section-dark{background:var(--navy);color:#fff}.se
 .programs{background:var(--navy);color:#fff}.program-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}.program{background:#fff;color:var(--ink);overflow:hidden;border-radius:5px;box-shadow:0 12px 30px rgba(0,0,0,.15);transition:transform .2s}.program:hover{transform:translateY(-4px)}.program-img{height:190px;background-size:cover;background-position:center;position:relative}.program-img:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(4,10,20,.35))}.program:nth-child(1) .program-img{background-image:url('frente_esporte.png')}.program:nth-child(2) .program-img{background-image:url('frente_educacao.png')}.program:nth-child(3) .program-img{background-image:url('frente_familia_valores.png')}.program:nth-child(4) .program-img{background-image:url('frente_comunidade.png')}.program:nth-child(5) .program-img{background-image:url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80')}.program:nth-child(6) .program-img{background-image:url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=80')}.program-body{padding:21px 22px 23px}.program-num{font-size:10px;letter-spacing:1.6px;color:#a47b1b;font-weight:900}.program h3{font:800 18px Manrope,sans-serif;margin:9px 0}.program p{font-size:12px;line-height:1.65;color:#5a626c;margin-bottom:14px}.text-link{font-size:11px;font-weight:900;color:#9b741b;letter-spacing:.6px}
 .family-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:54px;align-items:center}.family-photo{min-height:390px;background:url('foto_familia_sementes.png') center/contain no-repeat;border-radius:4px}.family-copy h2{margin-bottom:18px}.family-copy p{font-size:14px;line-height:1.8;color:#535b65}.family-points{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:25px 0}.family-point{border-top:2px solid var(--gold);padding-top:12px;font-size:12px;font-weight:800}.family-point small{display:block;color:#6a717b;font-weight:500;margin-top:5px;line-height:1.5}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:12px}.gallery img{display:block;width:100%;height:100%;min-height:150px;object-fit:cover;object-position:center;border-radius:4px}
+.video-feature{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;margin:28px 0 46px}
+.video-placeholder{min-height:210px;background:linear-gradient(135deg,#0b1b30,#172f4b);border:1px solid rgba(215,179,75,.48);border-radius:6px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;gap:9px;position:relative;overflow:hidden}
+.video-placeholder:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(215,179,75,.13),transparent 58%);pointer-events:none}
+.video-placeholder>*{position:relative}
+.video-placeholder strong{font:800 18px Manrope,sans-serif}
+.video-placeholder small{font-size:12px;color:#d3dbe6}
+.video-placeholder code{font-size:10px;color:var(--gold2);background:rgba(0,0,0,.2);padding:5px 8px;border-radius:4px}
+.video-play{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#101a29;padding-left:3px;font-size:16px}
+.video-presentation{min-height:330px}
+.video-feature-copy h3{font:800 25px/1.15 Manrope,sans-serif;color:var(--navy);margin:0 0 12px}
+.video-feature-copy p:not(.kicker){font-size:13px;line-height:1.75;color:#535b65}
+.video-tag{display:inline-block;margin-top:8px;padding:7px 10px;background:#eee8d8;color:#8a681b;font-size:9px;font-weight:900;letter-spacing:1px}
+.training-video-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
+.training-video-heading h3{font:800 25px Manrope,sans-serif;color:var(--navy);margin:0}
+.training-video-heading>p{font-size:12px;color:var(--muted);margin:0}
+.training-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.training-video-card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.training-video-card .video-placeholder{min-height:205px;border:0;border-radius:0}
+.training-video-caption{display:grid;gap:5px;padding:14px 16px}
+.training-video-caption strong{font:800 14px Manrope,sans-serif;color:var(--navy)}
+.training-video-caption span{font-size:11px;color:var(--muted)}
+@media(max-width:800px){.video-feature{grid-template-columns:1fr;gap:20px}.video-presentation{min-height:250px}.training-video-grid{grid-template-columns:1fr 1fr}.training-video-heading{align-items:flex-start;flex-direction:column;gap:8px}}
+@media(max-width:520px){.training-video-grid{grid-template-columns:1fr}.training-video-card .video-placeholder{min-height:190px}.video-presentation{min-height:230px}}
+
 .cta{background:var(--gold);color:#111d2d;padding:45px 0}.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}.cta h2{font-size:clamp(27px,3vw,39px);max-width:650px}.cta p{font-size:13px;margin:10px 0 0}.cta .btn{background:var(--navy);color:white;flex-shrink:0}
 .partner-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.partner-copy p{font-size:14px;line-height:1.8;color:#535b65}.partner-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.partner-option{background:#fff;border:1px solid var(--line);padding:18px;border-top:3px solid var(--gold)}.partner-option strong{display:block;font-size:13px;margin-bottom:7px}.partner-option span{font-size:11px;line-height:1.5;color:#626a75}
 footer{background:#07111f;color:#d4dbe5;padding:48px 0 22px}.footer-grid{display:grid;grid-template-columns:1.3fr .8fr .8fr;gap:42px}.footer-brand{margin-bottom:14px}.footer-grid h3{color:var(--gold2);font-size:11px;letter-spacing:1.2px}.footer-grid p,.footer-grid a{font-size:12px;line-height:1.8;color:#c6ced9}.footer-links{display:grid;gap:8px}.footer-bottom{border-top:1px solid #273247;margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#8996a8;font-size:10px}
@@ -443,7 +467,7 @@ body.standalone-view .actions #openGuardianLogin,body.standalone-view .actions #
   <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Abrir menu">☰ Menu</button>
   <a class="btn btn-outline" href="#inicio" id="screenBack" aria-label="Voltar à página inicial">← Voltar ao início</a>
   <nav id="mainNav" aria-label="Navegação principal">
-   <a href="#projeto">O Projeto</a><a href="#atuacao">Nossa atuação</a><a href="#impacto">Impacto</a><a href="#fe-familia">Família</a><a href="#fe-familia">Fé</a><a href="#horarios-aulas">Aulas</a><a href="#eventos-projeto">Eventos</a><a href="#galeria">Atividades</a><a href="#parcerias">Parcerias</a><a href="#matricula">Matrícula</a>
+   <a href="#projeto">O Projeto</a><a href="#atuacao">Nossa atuação</a><a href="#impacto">Impacto</a><a href="#fe-familia">Família</a><a href="#fe-familia">Fé</a><a href="#horarios-aulas">Aulas</a><a href="#eventos-projeto">Eventos</a><a href="#galeria">Atividades</a><a href="#videos-projeto">Vídeos</a><a href="#parcerias">Parcerias</a><a href="#matricula">Matrícula</a>
   </nav>
   <div class="actions"><button class="btn btn-gold" id="openGuardianLogin" type="button" aria-label="Área da Família — pais e responsáveis"><span>Área da Família</span><small class="access-caption">Pais e responsáveis</small></button><button class="btn btn-outline" id="openTeamLogin" type="button" aria-label="Área Administrativa — professores e administradores"><span>Área Administrativa</span><small class="access-caption">Professores e administradores</small></button></div>
  </div>
@@ -574,6 +598,28 @@ body.standalone-view .actions #openGuardianLogin,body.standalone-view .actions #
  <div class="gallery"><img src="Festa_Infantil_Comunitaria.png" alt="Festa infantil comunitária" loading="lazy"><img src="Culto_Noturno_Igreja.png" alt="Culto noturno na igreja" loading="lazy"><img src="Aula_Jiu_Jitsu_Dojo.png" alt="Aula de Jiu-Jitsu no dojo" loading="lazy"><img src="Lutando_Jiu_Jitsu.jpeg" alt="Prática de Jiu-Jitsu" loading="lazy"><img src="TTreino_Jiu_Jitsu_Academia.png" alt="Treino de Jiu-Jitsu infantil" loading="lazy"><img src="Treino_Jiu_Jitsu_Infantil.png" alt="Treino de Jiu-Jitsu na academia" loading="lazy"><img src="Turma_Jiu_Jitsu_Dojo.png" alt="Turma de Jiu-Jitsu do Projeto Sementes" loading="lazy"></div>
  <p class="notice">Prévia visual: fotografias ilustrativas. Antes da publicação, utilize imagens reais do projeto com autorização adequada dos responsáveis.</p>
 </div></section>
+<section class="block" id="videos-projeto">
+ <div class="wrap">
+  <div class="section-head">
+   <div><p class="kicker">REGISTROS EM VÍDEO</p><h2>Conheça o Projeto <em>em movimento.</em></h2></div>
+   <p>Assista à apresentação do Projeto Sementes e acompanhe momentos reais dos nossos treinos, com a energia, a disciplina e a evolução dos alunos no tatame.</p>
+  </div>
+  <div class="video-feature">
+   <div class="video-placeholder video-presentation" aria-label="Espaço reservado para o vídeo de apresentação do Projeto Sementes">
+    <span class="video-play" aria-hidden="true">▶</span><strong>Vídeo de apresentação</strong><small>O vídeo oficial será publicado aqui.</small>
+    <code>videos/apresentacao-projeto.mp4</code>
+   </div>
+   <div class="video-feature-copy"><p class="kicker">NOSSA HISTÓRIA</p><h3>Uma iniciativa que transforma vidas.</h3><p>Veja como o Jiu-Jitsu, a educação e o cuidado com as famílias se unem para plantar valores e criar oportunidades para crianças e adolescentes de Corumbá-MS.</p><span class="video-tag">APRESENTAÇÃO INSTITUCIONAL</span></div>
+  </div>
+  <div class="training-video-heading"><div><p class="kicker">DENTRO DO TATAME</p><h3>Vídeos dos treinos</h3></div><p>Momentos das aulas e atividades dos nossos alunos.</p></div>
+  <div class="training-video-grid">
+   <article class="training-video-card"><div class="video-placeholder" aria-label="Espaço reservado para vídeo de treino 1"><span class="video-play" aria-hidden="true">▶</span><strong>Treino 01</strong><small>Vídeo será inserido</small><code>videos/treino-01.mp4</code></div><div class="training-video-caption"><strong>Aprendizado no tatame</strong><span>Jiu-Jitsu e disciplina</span></div></article>
+   <article class="training-video-card"><div class="video-placeholder" aria-label="Espaço reservado para vídeo de treino 2"><span class="video-play" aria-hidden="true">▶</span><strong>Treino 02</strong><small>Vídeo será inserido</small><code>videos/treino-02.mp4</code></div><div class="training-video-caption"><strong>Prática e evolução</strong><span>Desenvolvimento dos alunos</span></div></article>
+   <article class="training-video-card"><div class="video-placeholder" aria-label="Espaço reservado para vídeo de treino 3"><span class="video-play" aria-hidden="true">▶</span><strong>Treino 03</strong><small>Vídeo será inserido</small><code>videos/treino-03.mp4</code></div><div class="training-video-caption"><strong>Respeito e união</strong><span>Vivência em equipe</span></div></article>
+  </div>
+  <p class="notice">Os espaços acima já estão preparados. Os vídeos serão adicionados após o recebimento dos arquivos finais.</p>
+ </div>
+</section>
 <section class="cta" id="parcerias"><div class="wrap cta-inner"><div><h2>Ajude a cultivar oportunidades.</h2><p>Empresas, voluntários e apoiadores podem fazer parte dessa missão.</p></div></div></section>
 <section class="block" id="contato"><div class="wrap standalone-heading"><p class="kicker">CONEXÃO E COLABORAÇÃO</p><h2>Seja parceiro do <em style="color:#b88e29;font-style:normal">Projeto Sementes.</em></h2><p>Uma tela exclusiva para empresas, voluntários e apoiadores apresentarem como desejam contribuir com nossa missão.</p></div><div class="wrap partner-grid">
  <div class="partner-copy"><p class="kicker">COMO PARTICIPAR</p><h2>Há muitas formas de <em style="color:#b88e29;font-style:normal">fazer a diferença.</em></h2><p>Você pode contribuir com materiais esportivos, uniformes, serviços voluntários, apoio a palestras, ações sociais ou parcerias institucionais.</p><p>Entre em contato com a equipe para conhecer as necessidades atuais e combinar a melhor forma de ajudar.</p><a class="btn btn-dark" href="#inicio">Voltar ao início ↑</a></div>
