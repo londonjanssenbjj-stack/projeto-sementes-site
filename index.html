@@ -1946,7 +1946,83 @@ async function renderQuarterlyAssessments(content,guardian=false,guardianChildre
    if(!decisionError&&decisions){const d=node('div',undefined,'activity-card');d.append(node('h3','Decisão do Mestre'),node('p',({approved:'Graduação autorizada',deferred:'Graduação adiada',rejected:'Recomendação não autorizada'}[decisions.decision]||'Decisão registrada')+' • '+fmtDate(decisions.decided_at),'status-line'));if(decisions.decision_note)d.append(node('p',decisions.decision_note,'status-line'));details.append(d);}
   }
   if(quarter===4&&new Date()>=new Date(year,11,31,23,59,59)&&Number(totalLine.textContent.match(/[\d.]+/)?.[0]||0)>=70&&pct>=75){
-   const cert=node('button','Gerar certificado de graduação (PDF)','btn btn-outline small-btn');cert.type='button';cert.addEventListener('click',()=>{const w=window.open('','_blank');if(!w)return;w.document.write('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Certificado — Projeto Sementes</title><style>body{font-family:Arial;text-align:center;padding:60px;color:#0b1b30}h1{color:#9b741b}p{font-size:18px;line-height:1.7}.seal{border:5px double #d7b34b;padding:40px}</style><div class="seal"><h1>PROJETO SEMENTES</h1><h2>CERTIFICADO DE GRADUAÇÃO</h2><p>Certificamos que <b>'+String(st.full_name||'').replace(/[&<>"]/g,'')+'</b> concluiu a avaliação anual de Jiu-Jitsu e foi considerado apto para a graduação.</p><p>Faixa registrada: '+String(belt).replace(/[&<>"]/g,'')+'</p><p>Corumbá-MS, '+new Date().toLocaleDateString('pt-BR')+'</p><br><br>_________________________________<br>Professor responsável</div><script>window.onload=()=>window.print()<\/script></html>');w.document.close();});
+   const cert=node('button','Gerar certificado de graduação (PDF)','btn btn-outline small-btn');cert.type='button';cert.addEventListener('click',()=>{const w=window.open('','_blank');if(!w)return;w.document.write('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Certificado — Projeto Sementes</title><style>body{font-family:Arial;text-align:center;padding:60px;color:#0b1b30}h1{color:#9b741b}p{font-size:18px;line-height:1.7}.seal{border:5px double #d7b34b;padding:40px}
+/* Ajustes incrementais de experiência mobile — identidade e integrações preservadas */
+@media (max-width: 650px) {
+  html { scroll-padding-top: 150px; }
+  body { overflow-x: hidden; }
+  #publicHeader { position: sticky; top: 0; }
+  .navbar {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 10px 12px;
+    min-height: 0;
+    padding: 9px 0 11px;
+  }
+  .brand { min-width: 0; gap: 9px; }
+  .brand-mark.brand-logo-primary { width: 42px; height: 42px; }
+  .brand-copy small { font-size: 8px; letter-spacing: 2px; }
+  .brand-copy strong { font-size: 18px; }
+  .brand-copy em { font-size: 7px; letter-spacing: 0; }
+  .menu-toggle { padding: 9px 11px; min-height: 44px; white-space: nowrap; }
+  .actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .actions .btn,
+  .actions .btn-outline {
+    display: flex;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 7px;
+    border-radius: 7px;
+    white-space: normal;
+  }
+  .actions .btn > span { font-size: 12px; }
+  .access-caption { font-size: 9px; line-height: 1.15; }
+  body.standalone-view #publicSite > section#contato {
+    padding-top: 34px;
+    padding-bottom: 48px;
+    min-height: calc(100svh - 145px);
+  }
+  .standalone-heading { margin-bottom: 22px; padding: 0 2px; }
+  .standalone-heading h2 { font-size: clamp(29px,8vw,36px); line-height: 1.08; }
+  .standalone-heading p { font-size: 15px; line-height: 1.6; }
+  .partner-contact {
+    width: 100%;
+    padding: 20px 16px;
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(11,27,48,.07);
+  }
+  .partner-contact-head { margin-bottom: 20px; }
+  .partner-contact-head h3 { font-size: 25px; }
+  .partner-contact-head p:last-child { font-size: 14px; line-height: 1.6; }
+  .partner-form-grid { grid-template-columns: minmax(0,1fr); gap: 15px; }
+  .partner-form-grid .field { min-width: 0; }
+  .partner-form input,
+  .partner-form select,
+  .partner-form textarea {
+    min-height: 52px;
+    padding: 13px 14px;
+    font-size: 16px;
+    border-radius: 7px;
+  }
+  .partner-form textarea { min-height: 140px; }
+  .partner-form .btn { min-height: 52px; width: 100%; }
+  .partner-option { padding: 17px; }
+  .partner-option strong { font-size: 14px; }
+  .partner-option span { font-size: 12px; line-height: 1.55; }
+  #screenBack { min-height: 48px; }
+}
+@media (min-width: 651px) and (max-width: 900px) {
+  .navbar { gap: 12px; }
+  .actions .btn { min-width: 112px; padding: 9px 10px; }
+}
+
+</style><div class="seal"><h1>PROJETO SEMENTES</h1><h2>CERTIFICADO DE GRADUAÇÃO</h2><p>Certificamos que <b>'+String(st.full_name||'').replace(/[&<>"]/g,'')+'</b> concluiu a avaliação anual de Jiu-Jitsu e foi considerado apto para a graduação.</p><p>Faixa registrada: '+String(belt).replace(/[&<>"]/g,'')+'</p><p>Corumbá-MS, '+new Date().toLocaleDateString('pt-BR')+'</p><br><br>_________________________________<br>Professor responsável</div><script>window.onload=()=>window.print()<\/script></html>');w.document.close();});
    details.append(cert);
   }
   if((legacy.data||[]).length){const legacyBox=node('div',undefined,'activity-card');legacyBox.append(node('h3','Histórico técnico anterior'));(legacy.data||[]).forEach(item=>legacyBox.append(node('p',fmtDate(item.evaluated_on)+' — '+(item.evaluation||'Avaliação registrada'),'status-line')));details.append(legacyBox);}
