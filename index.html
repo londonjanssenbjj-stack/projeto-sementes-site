@@ -2022,6 +2022,69 @@ async function renderQuarterlyAssessments(content,guardian=false,guardianChildre
   .actions .btn { min-width: 112px; padding: 9px 10px; }
 }
 
+
+/* Segunda etapa mobile: leitura, navegação e áreas de conteúdo */
+@media (max-width: 800px) {
+  html { scroll-padding-top: 142px; }
+  header#publicHeader { z-index: 50; }
+  .navbar nav.open {
+    max-height: min(62svh, 480px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 0 12px;
+  }
+  .navbar nav a { min-height: 44px; display: flex; align-items: center; }
+  .hero { min-height: min(690px, calc(100svh - 120px)); }
+  .hero-inner { max-width: 620px; }
+  .impact-grid { align-items: stretch; }
+  .impact-desc { font-size: 13px; line-height: 1.65; }
+  .metric { min-width: 0; }
+  .section-head { align-items: start; }
+  .section-head > p { font-size: 15px; line-height: 1.7; }
+  .story-copy p, .partner-copy p { font-size: 15px; line-height: 1.75; }
+  .purpose-layout { grid-template-columns: 1fr; }
+  .purpose-copy { order: 0; }
+  .purpose-visual { order: 1; }
+  .cta { padding: 34px 0; }
+  .cta-inner { gap: 18px; }
+  .cta p { font-size: 14px; line-height: 1.6; }
+  .cta .btn { width: 100%; justify-content: center; }
+  footer { padding: 38px 0 22px; }
+  .footer-grid { gap: 26px; }
+  .footer-grid p, .footer-grid a { font-size: 14px; }
+  .footer-links { gap: 5px; }
+  .footer-links a { min-height: 38px; display: flex; align-items: center; }
+  .footer-bottom { line-height: 1.6; }
+}
+@media (max-width: 520px) {
+  .hero { min-height: 610px; }
+  .hero-inner { padding: 54px 0 48px; }
+  h1 { max-width: 11ch; font-size: clamp(39px, 11vw, 46px); line-height: 1.02; }
+  .hero-copy { max-width: 34ch; line-height: 1.65; }
+  .hero-note { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .impact { padding: 24px 0; }
+  .impact-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 12px; }
+  .impact-intro { font-size: 22px; line-height: 1.12; }
+  .metric { padding: 12px 8px; border: 1px solid rgba(11,27,48,.12); border-radius: 7px; background: rgba(255,255,255,.34); }
+  .metric strong { font-size: 23px; }
+  .metric small { font-size: 9px; line-height: 1.35; }
+  .story-photo, .family-photo { min-height: 260px; }
+  .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: 132px; grid-template-rows: none; }
+  .gallery div:first-child { grid-column: 1 / -1; min-height: 170px; }
+  .video-feature { gap: 14px; }
+  .video-presentation { min-height: 210px; }
+  .training-video-card { min-width: 0; }
+  .training-video-card .video-placeholder { min-height: 160px; }
+  .footer-brand .brand-mark.brand-logo-secondary { width: 46px; height: 54px; }
+  .footer-brand .brand-copy strong { font-size: 20px; }
+  .footer-bottom { display: grid; gap: 8px; }
+  .partner-options { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
 </style><div class="seal"><h1>PROJETO SEMENTES</h1><h2>CERTIFICADO DE GRADUAÇÃO</h2><p>Certificamos que <b>'+String(st.full_name||'').replace(/[&<>"]/g,'')+'</b> concluiu a avaliação anual de Jiu-Jitsu e foi considerado apto para a graduação.</p><p>Faixa registrada: '+String(belt).replace(/[&<>"]/g,'')+'</p><p>Corumbá-MS, '+new Date().toLocaleDateString('pt-BR')+'</p><br><br>_________________________________<br>Professor responsável</div><script>window.onload=()=>window.print()<\/script></html>');w.document.close();});
    details.append(cert);
   }
