@@ -2085,6 +2085,38 @@ async function renderQuarterlyAssessments(content,guardian=false,guardianChildre
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
+
+/* Terceira etapa: acessibilidade de toque, foco e áreas seguras em dispositivos móveis */
+:where(a,button,input,select,textarea,[role="button"]):focus-visible {
+  outline: 3px solid var(--gold, #f5b800);
+  outline-offset: 3px;
+}
+img, video, iframe { max-width: 100%; }
+button, .btn, a.btn, .menu-toggle { touch-action: manipulation; -webkit-tap-highlight-color: rgba(245,184,0,.18); }
+input, select, textarea { scroll-margin-top: 160px; }
+@media (max-width: 800px) {
+  body { padding-bottom: env(safe-area-inset-bottom); }
+  #publicHeader { padding-top: env(safe-area-inset-top); }
+  .menu-toggle, .actions .btn, .hero-buttons .btn, #screenBack {
+    min-height: 46px;
+  }
+  .partner-option { border-radius: 8px; }
+  .partner-contact { box-sizing: border-box; }
+  .partner-form input, .partner-form select, .partner-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .footer-grid > div { min-width: 0; }
+  .footer-grid a, .navbar nav a { overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  .brand-copy small { letter-spacing: 1.2px; }
+  .brand-copy strong { font-size: 17px; }
+  .menu-toggle { padding-inline: 8px; font-size: 12px; }
+  .actions .btn { padding-inline: 6px; }
+  .impact-grid { column-gap: 7px; }
+}
+
 </style><div class="seal"><h1>PROJETO SEMENTES</h1><h2>CERTIFICADO DE GRADUAÇÃO</h2><p>Certificamos que <b>'+String(st.full_name||'').replace(/[&<>"]/g,'')+'</b> concluiu a avaliação anual de Jiu-Jitsu e foi considerado apto para a graduação.</p><p>Faixa registrada: '+String(belt).replace(/[&<>"]/g,'')+'</p><p>Corumbá-MS, '+new Date().toLocaleDateString('pt-BR')+'</p><br><br>_________________________________<br>Professor responsável</div><script>window.onload=()=>window.print()<\/script></html>');w.document.close();});
    details.append(cert);
   }
