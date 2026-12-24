@@ -459,8 +459,23 @@ body.standalone-view .actions #openGuardianLogin,body.standalone-view .actions #
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "71f0350e9a46422da95dc58320f3ad18"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<!-- Google Tag Manager — Projeto Sementes -->
+<script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MJC66GBX');
+</script>
+<!-- End Google Tag Manager -->
 </head>
 <body>
+<!-- Google Tag Manager (noscript) — Projeto Sementes -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MJC66GBX"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 <header id="publicHeader">
  <div class="wrap navbar">
   <a class="brand" href="#inicio" aria-label="Projeto Sementes, início">
@@ -2820,6 +2835,45 @@ if(partnerForm){
   if(invalid){e.preventDefault();step=Number(invalid.closest('fieldset').dataset.wizardStep);render();invalid.reportValidity();invalid.focus({preventScroll:true});}
  });
  render();
+})();
+</script>
+
+
+<!-- Eventos analíticos do Projeto Sementes: sem coleta de dados pessoais -->
+<script>
+(function(){
+  window.dataLayer = window.dataLayer || [];
+  function pushEvent(name, params){
+    window.dataLayer.push(Object.assign({event:name}, params || {}));
+  }
+
+  // Cliques somente nos principais caminhos públicos do site.
+  document.addEventListener('click', function(event){
+    const element = event.target && event.target.closest
+      ? event.target.closest('.hero-buttons a, .cta a, #mainNav a')
+      : null;
+    if(!element) return;
+    const label = (element.getAttribute('aria-label') || element.textContent || '')
+      .replace(/\\s+/g,' ').trim().slice(0,80);
+    let destination = '';
+    try {
+      const url = new URL(element.href, window.location.href);
+      destination = url.pathname + url.hash;
+    } catch(ignore) {}
+    pushEvent('project_cta_click', {
+      link_text: label,
+      link_destination: destination
+    });
+  }, true);
+
+  // Mede apenas o envio do formulário, nunca nome, telefone, e-mail ou conteúdo.
+  ['partnerForm','digitalEnrollmentForm'].forEach(function(id){
+    const form = document.getElementById(id);
+    if(!form) return;
+    form.addEventListener('submit', function(){
+      pushEvent('project_form_submit', {form_id:id});
+    }, true);
+  });
 })();
 </script>
 
