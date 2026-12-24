@@ -2838,5 +2838,44 @@ if(partnerForm){
 })();
 </script>
 
+
+<!-- Eventos analíticos do Projeto Sementes: sem coleta de dados pessoais -->
+<script>
+(function(){
+  window.dataLayer = window.dataLayer || [];
+  function pushEvent(name, params){
+    window.dataLayer.push(Object.assign({event:name}, params || {}));
+  }
+
+  // Cliques somente nos principais caminhos públicos do site.
+  document.addEventListener('click', function(event){
+    const element = event.target && event.target.closest
+      ? event.target.closest('.hero-buttons a, .cta a, #mainNav a')
+      : null;
+    if(!element) return;
+    const label = (element.getAttribute('aria-label') || element.textContent || '')
+      .replace(/\\s+/g,' ').trim().slice(0,80);
+    let destination = '';
+    try {
+      const url = new URL(element.href, window.location.href);
+      destination = url.pathname + url.hash;
+    } catch(ignore) {}
+    pushEvent('project_cta_click', {
+      link_text: label,
+      link_destination: destination
+    });
+  }, true);
+
+  // Mede apenas o envio do formulário, nunca nome, telefone, e-mail ou conteúdo.
+  ['partnerForm','digitalEnrollmentForm'].forEach(function(id){
+    const form = document.getElementById(id);
+    if(!form) return;
+    form.addEventListener('submit', function(){
+      pushEvent('project_form_submit', {form_id:id});
+    }, true);
+  });
+})();
+</script>
+
 </body>
 </html>
