@@ -760,10 +760,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  </div>
 </section>
 
+<section id="analytics-public" class="block" style="background:#f0ece2"><div class="wrap"><div class="section-head"><div><p class="kicker">TRANSPARÊNCIA E ALCANCE</p><h2>O alcance do <em>Projeto Sementes</em></h2></div><p>Indicadores gerais de acesso ao nosso site, apresentados de forma agregada e sem identificar visitantes.</p></div><div id="publicAnalyticsPanel" class="dash-panel" style="background:#fff;padding:24px;border-radius:8px"><p class="status-line">Carregando indicadores públicos…</p></div><p class="notice">Dados dos últimos 30 dias. As estatísticas podem levar até 24–48 horas para aparecer no Google Analytics.</p></div></section>
+
 <footer id="publicFooter"><div class="wrap">
  <div class="footer-grid">
   <div><a class="brand footer-brand" href="#inicio"><img class="brand-mark brand-logo-secondary" src="logo_secundaria.png" alt="Logotipo secundário do Projeto Sementes"><span class="brand-copy"><small>PROJETO SOCIAL</small><strong>SEMENTES</strong><em>JIU-JITSU • CIDADANIA • FAMÍLIA</em></span></a><p>Plantando valores, formando cidadãos e transformando vidas.</p></div>
-  <div><h3>NAVEGAÇÃO</h3><div class="footer-links"><a href="#projeto">O Projeto</a><a href="#atuacao">Nossa atuação</a><a href="#impacto">Nosso impacto</a><a href="#fe-familia">Família</a></div></div>
+  <div><h3>NAVEGAÇÃO</h3><div class="footer-links"><a href="#projeto">O Projeto</a><a href="#atuacao">Nossa atuação</a><a href="#impacto">Nosso impacto</a><a href="#fe-familia">Família</a><a href="#analytics-public">Estatísticas do site</a></div></div>
   <div><h3>LOCALIZAÇÃO</h3><p>IEQ Guaicurus<br>Rua Edu Rocha, Bairro Popular Nova<br>Corumbá — Mato Grosso do Sul</p><a href="#parcerias">Apoie o Projeto →</a></div>
  </div>
  <div class="footer-bottom"><span>© 2026 Projeto Sementes. Todos os direitos reservados.</span><span>Site institucional · Prévia de redesign</span></div>
@@ -819,7 +821,7 @@ const supabaseClient=(window.supabase&&SUPABASE_URL.startsWith('https://')&&SUPA
 const $=id=>document.getElementById(id);
 const modal=$('loginModal'), message=$('loginMessage'), form=$('loginForm'), signInBtn=$('signInBtn');
 let currentProfile=null, studentsCache=[], loginMode='team';
-const yearNode=$('year');if(yearNode)yearNode.textContent=new Date().getFullYear();
+document.addEventListener('DOMContentLoaded',()=>loadPublicAnalytics());\nconst yearNode=$('year');if(yearNode)yearNode.textContent=new Date().getFullYear();
 function openModal(mode='team'){
   loginMode=mode;
   $('loginTitle').textContent=mode==='guardian'?'Área da Família':'Área Administrativa';
@@ -863,7 +865,7 @@ async function loadDashboard(){
   const dashNav=$('dashNav');
   dashNav.replaceChildren();
   if(guardian){[['guardian-overview','Visão Geral'],['guardian-students','Alunos'],['guardian-attendance','Frequência'],['guardian-evaluation','Avaliação e Graduação'],['guardian-graduation','Histórico de Graduação'],['guardian-activities','Comunicados'],['guardian-documents','Documentos']].forEach(([view,label],i)=>{const b=node('button',label,i===0?'active':'');b.type='button';b.dataset.view=view;dashNav.append(b);});dashNav.style.display='';}
-  else{dashNav.style.display='';[['inicio','Visão geral'],['alunos','Alunos'],['chamada','Turmas e chamada'],['historico','Frequência'],['tecnica','Avaliação e graduação'],['atividades','Atividades'],['campeao','Campeão'],['relatorios','Relatórios']].filter(([view])=>view!=='campeao'||currentProfile.role==='admin').forEach(([view,label])=>{const b=node('button',label);b.type='button';b.dataset.view=view;dashNav.append(b);});}
+  else{dashNav.style.display='';[['inicio','Visão geral'],['alunos','Alunos'],['chamada','Turmas e chamada'],['historico','Frequência'],['tecnica','Avaliação e graduação'],['atividades','Atividades'],['campeao','Campeão'],['relatorios','Relatórios'],...(currentProfile.role==='admin'?[['analytics','Estatísticas do site']]:[])].filter(([view])=>view!=='campeao'||currentProfile.role==='admin').forEach(([view,label])=>{const b=node('button',label);b.type='button';b.dataset.view=view;dashNav.append(b);});}
     $('dashboard').querySelector('.dash-head h1').textContent=guardian?'Área da Família — Projeto Sementes':'Painel de Gestão — Projeto Sementes';
   const familyDashHead=$('dashboard').querySelector('.dash-head');
   familyDashHead.classList.toggle('guardian-dash-head',guardian);
@@ -1984,6 +1986,59 @@ async function renderQuarterlyAssessments(content,guardian=false,guardianChildre
  }catch(e){status.textContent='Não foi possível carregar a avaliação: '+e.message;status.className='status-line error';}
 }
 
+async function renderAnalyticsPanel(content, mode='admin'){
+  const panel=node('div',undefined,'dash-panel');
+  panel.append(node('h2',mode==='admin'?'Estatísticas do site — Administrador':'Estatísticas públicas'),node('p','Período: últimos 30 dias. Dados agregados do Google Analytics 4.','status-line'));
+  const status=node('p','Consultando o Google Analytics…','status-line');
+  panel.append(status);content.append(panel);
+  try{
+    const {data:{session}}=await supabaseClient.auth.getSession();
+    const response=await fetch(SUPABASE_URL+'/functions/v1/google-analytics-report',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,...(mode==='admin'&&session?.access_token?{Authorization:'Bearer '+session.access_token}:{})},
+      body:JSON.stringify({mode})
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.message||data.error||'Não foi possível consultar os indicadores.');
+    const summary=data.summary||[0,0,0,0];
+    const kpis=node('div',undefined,'kpi-grid');
+    [['Usuários ativos',summary[0]],['Sessões',summary[1]],['Visualizações',summary[2]],['Eventos',summary[3]]].forEach(([label,value])=>kpis.append(makeKpi(label,value)));
+    panel.append(kpis);
+    const addTable=(title,rows,columns)=>{
+      const section=node('section',undefined,'dash-panel');section.style.marginTop='16px';section.append(node('h3',title));
+      if(!rows||!rows.length){section.append(node('p','Ainda não há dados disponíveis.','status-line'));panel.append(section);return;}
+      const wrap=node('div',undefined,'table-wrap'),table=node('table'),head=node('thead'),hr=node('tr');
+      columns.forEach(x=>hr.append(node('th',x)));head.append(hr);table.append(head);
+      const body=node('tbody');rows.forEach(row=>{const tr=node('tr');row.forEach(v=>tr.append(node('td',String(v??'—'))));body.append(tr);});table.append(body);wrap.append(table);section.append(wrap);panel.append(section);
+    };
+    addTable('Páginas mais visualizadas',(data.pages||[]).map(x=>[x.name,x.views]),['Página','Visualizações']);
+    addTable('Países',(data.countries||[]).map(x=>[x.name,x.users]),['País','Usuários']);
+    if(mode==='admin'){
+      addTable('Cidades',(data.cities||[]).map(x=>[x.name,x.users]),['Cidade / país','Usuários']);
+      addTable('Origem do tráfego',(data.sources||[]).map(x=>[x.name,x.sessions]),['Origem / mídia','Sessões']);
+      addTable('Dispositivos',(data.devices||[]).map(x=>[x.name,x.users]),['Dispositivo','Usuários']);
+      addTable('Eventos',(data.events||[]).map(x=>[x.name,x.count]),['Evento','Quantidade']);
+    }
+    status.textContent='Dados carregados com sucesso.';
+  }catch(error){status.textContent=error.message||'Falha ao carregar os indicadores.';status.className='status-line error';}
+}
+async function loadPublicAnalytics(){
+  const target=document.getElementById('publicAnalyticsPanel');if(!target)return;
+  try{
+    const response=await fetch(SUPABASE_URL+'/functions/v1/google-analytics-report',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({mode:'public'})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.message||data.error||'Indicadores temporariamente indisponíveis.');
+    target.replaceChildren();
+    const grid=node('div',undefined,'kpi-grid');
+    [['Usuários ativos',(data.summary||[])[0]||0],['Sessões',(data.summary||[])[1]||0],['Visualizações',(data.summary||[])[2]||0]].forEach(([label,value])=>grid.append(makeKpi(label,value)));
+    target.append(grid);
+    const countries=node('div',undefined,'dash-panel');countries.style.marginTop='16px';countries.append(node('h3','Países que acessaram o site'));
+    const wrap=node('div',undefined,'table-wrap'),table=node('table'),head=node('thead'),hr=node('tr');['País','Visitantes'].forEach(x=>hr.append(node('th',x)));head.append(hr);table.append(head);
+    const body=node('tbody');(data.countries||[]).forEach(x=>{const tr=node('tr');tr.append(node('td',x.name),node('td',String(x.users)));body.append(tr);});
+    if(!data.countries?.length){const tr=node('tr');tr.append(node('td','Sem dados disponíveis ainda.'));body.append(tr);}
+    table.append(body);wrap.append(table);countries.append(wrap);target.append(countries);
+  }catch(error){target.replaceChildren(node('p',error.message||'Indicadores temporariamente indisponíveis.','status-line'));}
+}
 async function renderView(view){
   const content=$('dashContent');content.replaceChildren();
   $('dashNav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
@@ -1991,7 +2046,7 @@ async function renderView(view){
     const allowed=['guardian-overview','guardian-students','guardian-biometric','guardian-attendance','guardian-evaluation','guardian-graduation','guardian-activities','guardian-documents'];
     await renderGuardianFamily(content,allowed.includes(view)?view:'guardian-overview');return;
   }
-  if(view==='inicio'){await renderOverview(content);return;}
+  if(view==='analytics'){if(currentProfile?.role==='admin'){await renderAnalyticsPanel(content,'admin');return;}view='inicio';}\n  if(view==='inicio'){await renderOverview(content);return;}
   if(view==='alunos'){await renderStudents(content);return;}
   if(view==='chamada'){await renderClassAttendance(content);return;}
   if(view==='historico'){await renderAttendanceHistory(content);return;}
